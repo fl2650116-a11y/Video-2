@@ -1,5 +1,8 @@
 name: render
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    paths: ['video.zip']
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -8,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: unzip -o top5-smallest-countries.zip
+      - run: unzip -o video.zip
       - run: npm install
       - run: npm run render
       - uses: actions/upload-artifact@v4
